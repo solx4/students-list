@@ -1,11 +1,16 @@
 import { Button, Paper, TextField } from "@mui/material";
 import type { ChangeEvent } from "react";
-import { data } from "../utils/data";
-export const AddStudent = () => {
+import type { Dispatch } from "react";
+import type { Student ,data} from "../utils/data";
+interface props{
+  students: Student[];
+  setStudents: Dispatch<React.SetStateAction<Student[]>>
+}
+export const AddStudent = ({setStudents, students}:props) => {
 
   const formData = {
-    id: data.length + 1,
-    fullName: "",
+    id: students.length + 1,
+    Name: "",
     age: 0,
     email: "",
     class: "",
@@ -13,7 +18,7 @@ export const AddStudent = () => {
 
 
   const handleNameChange =(e: ChangeEvent<HTMLInputElement>)=>{
-    formData.fullName = e.target.value;
+    formData.Name = e.target.value;
   }
   const handleAgeChange =(e: ChangeEvent<HTMLInputElement>)=>{
     formData.age = parseInt(e.target.value);
@@ -30,10 +35,8 @@ export const AddStudent = () => {
     console.log(e.target.value);
   }
   const handleSubmit = () => {
-    console.log("FORM DATA", formData);
-    data.push(formData);
-    console.log(data);
-
+    setStudents( [...students, formData]);
+  
   }
 
 
@@ -51,8 +54,8 @@ export const AddStudent = () => {
       <TextField
       onChange={handleNameChange}
       id="outlined-basic"
-      label="Full Name"
-      name="fullName"
+      label="Name"
+      name="Name"
       variant="outlined"
        />
       <TextField
