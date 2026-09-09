@@ -1,5 +1,5 @@
 import { Button, Paper, TextField } from "@mui/material";
-import type { ChangeEvent } from "react";
+import { useRef, type ChangeEvent } from "react";
 import type { Dispatch } from "react";
 import type { Student ,data} from "../utils/data";
 interface props{
@@ -15,6 +15,11 @@ export const AddStudent = ({setStudents, students}:props) => {
     email: "",
     class: "",
   };
+  
+  const nameRef = useRef <HTMLInputElement>(null)
+  const ageRef = useRef <HTMLInputElement>(null)
+  const emailRef = useRef <HTMLInputElement>(null)
+  const classRef = useRef <HTMLInputElement>(null)
 
 
   const handleNameChange =(e: ChangeEvent<HTMLInputElement>)=>{
@@ -36,8 +41,20 @@ export const AddStudent = ({setStudents, students}:props) => {
   }
   const handleSubmit = () => {
     setStudents( [...students, formData]);
-  
-  }
+ if (nameRef.current){
+      nameRef.current.value="";
+ }
+ if (ageRef.current){
+      ageRef.current.value="";
+ }
+ if (emailRef.current){
+      emailRef.current.value="";
+ }
+ if (classRef.current){
+      classRef.current.value="";
+ }
+
+ }
 
 
   return (
@@ -52,6 +69,7 @@ export const AddStudent = ({setStudents, students}:props) => {
               }}>
 
       <TextField
+      inputRef={nameRef}
       onChange={handleNameChange}
       id="outlined-basic"
       label="Name"
@@ -59,6 +77,7 @@ export const AddStudent = ({setStudents, students}:props) => {
       variant="outlined"
        />
       <TextField
+      inputRef={ageRef}
       onChange={handleAgeChange}
       id="outlined-basic"
       label="Age"
@@ -66,6 +85,7 @@ export const AddStudent = ({setStudents, students}:props) => {
       variant="outlined"
        />
       <TextField
+      inputRef={emailRef}
       onChange={handleEmailChange}
       id="outlined-basic"
       label="Email"
@@ -73,6 +93,7 @@ export const AddStudent = ({setStudents, students}:props) => {
       variant="outlined"
        />
       <TextField
+      inputRef={classRef}
       onChange={handleClassChange}
       id="outlined-basic"
       label="Class"
